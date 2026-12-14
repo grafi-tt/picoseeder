@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
 
 project(picoseeder LANGUAGES CXX)
 
-option(PICOSEEDER_ENABLE_TEST "Enable test targets" ON)
+option(PICOSEEDER_ENABLE_TEST "Enable test targets" ${PROJECT_IS_TOP_LEVEL})
 
 add_library(picoseeder INTERFACE picoseeder.h)
 install(
