@@ -6,6 +6,7 @@
 #include <deque>
 #include <iostream>
 #include <optional>
+#include <random>
 #include <string_view>
 #include <tuple>
 #include <utility>
@@ -133,6 +134,15 @@ int main() {
     s << std::tuple{"foo", "bar", 42, 3.14, std::vector{-1, 2, -3}};
     out1 = s.emit<std::array<uint32_t, 24>>();
     check_ne(out0, out1, "tuple is encoded");
+
+    s << 42;
+    std::array<uint32_t, 4> seq0_ary = s.emit<std::array<uint32_t, 4>>();
+    std::seed_seq seq0{seq0_ary.begin(), seq0_ary.end()};
+    s << 42;
+    std::seed_seq seq1 = s.emit_seed_seq();
+    seq0.generate(out0.begin(), out0.end());
+    seq1.generate(out1.begin(), out1.end());
+    check_eq(out0, out1, "seed_seq");
 
     return !!n_err;
 }

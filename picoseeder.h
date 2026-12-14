@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <random>
 #include <ranges>
 #include <stdexcept>
 #include <tuple>
@@ -63,6 +64,12 @@ public:
         std::array<char, sizeof(T)> v;
         emit_impl(v.data(), v.size());
         return std::bit_cast<T>(v);
+    }
+
+    template <size_t N = 4>
+    std::seed_seq emit_seed_seq() {
+        auto v = emit<std::array<uint32_t, N>>();
+        return std::seed_seq{v.begin(), v.end()};
     }
 
     static constexpr size_t kMaxInputBits = 32;
