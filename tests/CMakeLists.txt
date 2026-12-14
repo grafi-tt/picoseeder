@@ -15,7 +15,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU" OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   target_compile_options(test_seeds_feeder PRIVATE -std=c++20 -Wall -Wextra -Wpedantic -Werror)
 endif()
 
-find_package(Python 3.7 COMPONENTS Interpreter REQUIRED)
+find_package(Python 3.11 COMPONENTS Interpreter REQUIRED)
 add_test(
   NAME test_seeds
   COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_seeds.py $<TARGET_FILE:test_seeds_feeder>
